@@ -50,6 +50,10 @@
                     <li><a href="#desenvolvimento">Desenvolvimento</a></li>
                     <li><a href="#tour">Tour Virtual</a></li>
                     <li><a href="#contato">Contato</a></li>
+                    <li><a href="/admin/login" class="btn btn-primary">
+                        <span>Painel Administrativo</span>
+                        <small class="btn-note">Acesso restrito</small>
+                    </a></li>
                 </ul>
             </nav>
         </div>
@@ -257,6 +261,20 @@
                                 <li>Código aberto e extensível</li>
                             </ul>
                         </div>
+
+                        <div class="content-block" style="border-left-color: #10B981;">
+                                <h3 style="color: #10B981;">🔧 Back-end Administrativo</h3>
+                                <p>
+                                    Desenvolvimento de sistema administrativo para:
+                                </p>
+                                <ul class="list-styled">
+                                    <li>Gerenciamento de ambientes (upload de imagens 360°)</li>
+                                    <li>Criação e edição de hotspots</li>
+                                    <li>Autenticação de usuários</li>
+                                    <li>Análise de dados de uso (analytics)</li>
+                                </ul>
+                            </div>
+
                     </section>
 
                     <section style="background-color: #fff;">
@@ -277,18 +295,7 @@
                                 </ul>
                             </div>
 
-                            <div class="content-block" style="border-left-color: #10B981;">
-                                <h3 style="color: #10B981;">🔧 Back-end Administrativo</h3>
-                                <p>
-                                    Desenvolvimento de sistema administrativo para:
-                                </p>
-                                <ul class="list-styled">
-                                    <li>Gerenciamento de ambientes (upload de imagens 360°)</li>
-                                    <li>Criação e edição de hotspots</li>
-                                    <li>Autenticação de usuários</li>
-                                    <li>Análise de dados de uso (analytics)</li>
-                                </ul>
-                            </div>
+                            
 
                             <div class="content-block" style="border-left-color: #10B981;">
                                 <h3 style="color: #10B981;">📊 Pesquisa e Avaliação</h3>
@@ -309,14 +316,15 @@
                             <div class="arquitetura-box">
                                 <h4>📂 Estrutura de Pastas</h4>
                                 <pre class="code-block"><code>ImersaLab/
-├── index.html              # Site principal
-├── viewer.html             # Visualizador 360°
-├── css/
-│   └── style.css           # Estilos principais
+├── app/                    # Backend PHP (controllers, models, core)
+├── config/                 # Configurações de ambiente e banco
+├── docker/                 # Dockerfiles e configuração de containers
+├── database/               # Schema e seed do MySQL
+├── public/                 # Front-end servido pelo Apache├── css/
 ├── js/
-│   └── main.js             # Lógica principal
-├── data/
-│   └── ambientes.js        # Dados dos ambientes
+├── tests/                  # Testes automatizados com PHPUnit
+├── .env.example            # Template de variáveis de ambiente
+├── docker-compose.yml      # Orquestração Docker
 └── README.md               # Documentação</code></pre>
                             </div>
 
@@ -324,16 +332,16 @@
                                 <h4>🏗️ Camadas de Arquitetura</h4>
                                 <div class="camadas-grid">
                                     <div class="camada-item camada-frontend">
-                                        <strong>Apresentação:</strong> HTML5 semântico + CSS3 responsivo
+                                        <strong>Apresentação:</strong> HTML5, CSS3 responsivo e A-Frame
                                     </div>
                                     <div class="camada-item camada-logica">
-                                        <strong>Lógica:</strong> JavaScript puro, sem dependências
+                                        <strong>Lógica:</strong> JavaScript no cliente + PHP no servidor
                                     </div>
                                     <div class="camada-item camada-dados">
-                                        <strong>Dados:</strong> JavaScript (ambientes.js)
+                                        <strong>Dados:</strong> MySQL via backend PHP
                                     </div>
-                                    <div class="camada-item camada-vr">
-                                        <strong>Visualização 360°:</strong> A-Frame (WebXR)
+                                    <div class="camada-item camada-infra">
+                                        <strong>Infraestrutura:</strong> Docker Compose + Nginx + Apache/PHP
                                     </div>
                                 </div>
                             </div>
@@ -435,14 +443,15 @@
 
                             <div class="card">
                                 <div style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); padding: 24px; text-align: center;">
-                                    <h4 style="color: white; margin: 0;">Futuro (Back-end)</h4>
+                                    <h4 style="color: white; margin: 0;">Back-end Atual</h4>
                                 </div>
                                 <div class="card-content">
                                     <ul style="list-style: none; padding: 0;">
-                                        <li>Node.js / Express.js</li>
-                                        <li>MongoDB ou PostgreSQL</li>
-                                        <li>REST API / GraphQL</li>
-                                        <li>Docker (containerização)</li>
+                                        <li>PHP 8.2 com Apache</li>
+                                        <li>MySQL 8.0</li>
+                                        <li>Docker Compose</li>
+                                        <li>Nginx como proxy reverso</li>
+                                        <li>FTP para upload de arquivos</li>
                                     </ul>
                                 </div>
                             </div>
@@ -509,7 +518,7 @@
                     <div style="position: absolute; inset: 0; width: 100%; height: 100%;">
                         <img src="https://res.cloudinary.com/duay00cii/image/upload/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" alt="IF Goiano - Campus Ceres (Aéreo)" loading="lazy" style="width:100%; height:100%; object-fit: cover; display:block; filter:brightness(0.92);" />
                         <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.12), rgba(0,0,0,0.28)); pointer-events: none;" aria-hidden="true"></div>
-                        <a href="viewer.html?id=campus-ceres-aereo" class="btn btn-primary" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); transition: transform .18s ease, box-shadow .18s ease;" role="button" aria-label="Abrir tour aéreo">Abrir Tour</a>
+                        <a href="viewer.html?id=if-goiano-campus-ceres-aereo" class="btn btn-primary" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); transition: transform .18s ease, box-shadow .18s ease;" role="button" aria-label="Abrir tour aéreo">Abrir Tour</a>
                         <div style="position: absolute; left: 12px; bottom: 12px; color: #fff; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,0.6); pointer-events: none;">IF Goiano - Campus Ceres (Aéreo)</div>
                     </div>
                 </div>
@@ -568,7 +577,7 @@
                     </div>
                 </section>
 
-                <section>
+                <!-- <section>
                     <div class="section-header" style="margin-top: 24px;">
                         <h2>Quer Sugerir um Ambiente?</h2>
                         <div class="section-accent"></div>
@@ -631,7 +640,7 @@
                             <strong>Lattes:</strong> <a href=" http://lattes.cnpq.br/3670394035811712" target="_blank" rel="noopener noreferrer" style="color: #F97316; text-decoration: none; font-weight: 500;">Ver Currículo</a>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
                 <!-- SEÇÃO: FORMULÁRIO -->
         <section style="background-color: #F9FAFB;">
@@ -824,7 +833,7 @@
     <footer>
         <div class="footer-content">
             <p style="margin: 0; font-size: 14px;">
-                © 2026. Desenvolvido por <a href="http://linkedin.com/in/tiago-cardoso-ferreira-6236b8208" target="_blank" rel="noopener noreferrer" style="color: #F97316; text-decoration: none; font-weight: 600;">Tiago Cardoso Ferreira</a>, sob orientação do professor <a href="https://www.linkedin.com/in/adriano-honorato-braga-a0a62a23/" target="_blank" rel="noopener noreferrer" style="color: #F97316; text-decoration: none; font-weight: 600;">Adriano Honorato Braga</a>.<br>
+                © 2026<!-- Desenvolvido por <a href="http://linkedin.com/in/tiago-cardoso-ferreira-6236b8208" target="_blank" rel="noopener noreferrer" style="color: #F97316; text-decoration: none; font-weight: 600;">Tiago Cardoso Ferreira</a>, sob orientação do professor <a href="https://www.linkedin.com/in/adriano-honorato-braga-a0a62a23/" target="_blank" rel="noopener noreferrer" style="color: #F97316; text-decoration: none; font-weight: 600;">Adriano Honorato Braga</a>.--><br>
                 Código sob licença MIT • Conteúdo sob CC BY 4.0<br>
                 Apoio: PIBITI | <a href="https://www.ifgoiano.edu.br/ceres" target="_blank" rel="noopener noreferrer" style="color: #F97316; text-decoration: none; font-weight: 600;">IF Goiano - Campus Ceres</a>
             </p>
@@ -832,7 +841,7 @@
     </footer>
 
     <!-- JavaScript -->
-    <script src="data/ambientes.js"></script>
+    <script src="js/api-ambientes.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

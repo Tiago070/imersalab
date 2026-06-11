@@ -22,9 +22,18 @@ let ambienteAtual = null;
 /**
  * Inicializa o visualizador
  */
-function inicializarVisualizador() {
+async function inicializarVisualizador() {
+    await carregarAmbientesApi();
+    renderizarCategorias();
+
     // Obter ID do ambiente da URL
     const idAmbiente = obterParametroURL('id');
+    console.log('Inicializando visualizador:', {
+        url: window.location.href,
+        search: window.location.search,
+        hash: window.location.hash,
+        idAmbiente
+    });
 
     if (!idAmbiente) {
         mostrarErro('Nenhum ambiente especificado. Voltando para campus...');
@@ -53,6 +62,8 @@ function inicializarVisualizador() {
 function carregarAmbiente() {
     if (!ambienteAtual) return;
 
+    console.log('carregarAmbiente: ambienteAtual', ambienteAtual);
+
     try {
         // Atualizar título
         titleElement.textContent = ambienteAtual.titulo;
@@ -62,13 +73,28 @@ function carregarAmbiente() {
 
         // Carregar imagem 360°
         const skyElement = document.querySelector('a-sky');
+        const assetImage = document.getElementById('assets-360');
+        if (assetImage) {
+            console.log('Definindo asset image src para', ambienteAtual.imagem360);
+            assetImage.src = ambienteAtual.imagem360;
+            assetImage.onload = () => {
+                console.log('Asset 360 carregado:', ambienteAtual.imagem360);
+                onAmbienteCarregado();
+            };
+            assetImage.onerror = (erro) => {
+                console.error('Falha ao carregar asset 360:', erro);
+                onErroCarregamento(erro);
+            };
+        }
         if (skyElement) {
-            skyElement.setAttribute('src', ambienteAtual.imagem360);
+            skyElement.setAttribute('src', '#assets-360');
         }
 
         // Listeners de carregamento
-        sky.addEventListener('materialtexture-set', onAmbienteCarregado);
-        sky.addEventListener('error', onErroCarregamento);
+        if (sky) {
+            sky.addEventListener('materialtexture-set', onAmbienteCarregado, { once: true });
+            sky.addEventListener('error', onErroCarregamento, { once: true });
+        }
 
         // Timeout para carregamento
         setTimeout(() => {
@@ -90,8 +116,13 @@ function renderizarMenuAmbientes() {
     if (!menu) return;
     menu.innerHTML = '';
 
-    // Se houver uma categoria selecionada, renderizar só seus ambientes; caso contrário, não mostrar botões
-    const categoriaSelecionada = menu.getAttribute('data-categoria');
+    let categoriaSelecionada = menu.getAttribute('data-categoria');
+    const categorias = obterCategorias();
+    if (!categoriaSelecionada && categorias.length > 0) {
+        categoriaSelecionada = categorias[0];
+        menu.setAttribute('data-categoria', categoriaSelecionada);
+    }
+
     if (!categoriaSelecionada) return;
 
     const lista = obterAmbientesDisponiveis().filter(a => a.categoria === categoriaSelecionada);
@@ -116,7 +147,7 @@ function renderizarMenuAmbientes() {
 
         btn.onclick = () => mudarAmbiente(a.id);
 
-        if (ambienteAtual && ambienteAtual.id === a.id) btn.classList.add('active');
+        if (ambienteAtual && ambienteAtual.id?.toString() === a.id?.toString()) btn.classList.add('active');
         menu.appendChild(btn);
     });
 }
@@ -243,7 +274,14 @@ function onErroCarregamento(erro) {
  */
 function obterParametroURL(param) {
     const params = new URLSearchParams(window.location.search);
-    return params.get(param);
+    let value = params.get(param);
+
+    if (!value && window.location.hash) {
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        value = hashParams.get(param);
+    }
+
+    return value;
 }
 
 /**
@@ -893,7 +931,7 @@ AFRAME.registerComponent('clickable', {
 });
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inicializarVisualizador);
+    document.addEventListener('DOMContentLoaded', () => inicializarVisualizador());
 } else {
     inicializarVisualizador();
 }

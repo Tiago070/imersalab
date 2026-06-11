@@ -27,7 +27,10 @@
 
     <!-- Visualizador 360° -->
     <div id="viewer-container">
-        <a-scene id="scene" vr-mode-ui="enabled: true" renderer="antialias: true; colorManagementConfiguration: legacy;">
+        <a-scene id="scene" vr-mode-ui="enabled: true" renderer="antialias: true">
+            <a-assets>
+                <img id="assets-360" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" crossorigin="anonymous" />
+            </a-assets>
             <!-- Câmera -->
             <!-- Adiciona cursor de mouse e raycaster para detectar interseções com elementos .hotspot e .vr-ui -->
             <a-camera id="camera" position="0 1.6 0" look-controls="reverseMouseDrag: false" cursor="rayOrigin: mouse" raycaster="objects: .hotspot, .vr-ui">
@@ -41,7 +44,7 @@
 
             <!-- Imagem 360° (Photosphere) -->
             <a-sky id="sky" 
-                src="assets/360/lab-informatica-360.jpg" 
+                src="#assets-360" 
                 rotation="0 0 0"
                 alt="Ambiente 360°">
             </a-sky>
@@ -99,6 +102,7 @@
 
     <!-- Dados dos Ambientes -->
     <script src="data/ambientes.js"></script>
+    <script src="js/api-ambientes.js"></script>
 
         <!-- Script do Visualizador -->
     <script src="js/viewer.js"></script>

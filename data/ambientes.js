@@ -61,7 +61,7 @@ const ambientes = [
     id: "gpsaca",
     categoria: "Laboratórios",
     titulo: "GPSaCA",
-    descricao: "Grupo de Pesquisa sobre Sáude da Criança e do Adolescente atuando em pesquisa e extensão no campo da saúde.",
+    descricao: "Grupo de Pesquisa sobre Saúde da Criança e do Adolescente atuando em pesquisa e extensão no campo da saúde.",
     imagemPreview: "https://res.cloudinary.com/duay00cii/image/upload/v1773336142/gpsaca-preview_d3ofkk.png",
     imagem360: "https://res.cloudinary.com/duay00cii/image/upload/v1771597656/gpsaca-360_lw4eop.jpg",
     disponivel: true,

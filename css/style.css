@@ -163,7 +163,8 @@ a:hover {
    COMPONENTES - BOTÕES
    ======================================== */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
   padding: var(--spacing-md) var(--spacing-lg);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
@@ -174,10 +175,17 @@ a:hover {
   transition: all var(--transition-base);
   text-decoration: none;
   min-height: 44px;
-  display: flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
+}
+
+.btn-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  line-height: 1.1;
 }
 
 .btn-primary {
