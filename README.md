@@ -1,5 +1,7 @@
 ﻿# ImersaLab
 
+> **Versão 1, mantida como registro do artigo publicado no SVR 2026.** A versão atual do ImersaLab está em [tiago070.github.io/imersalab2](https://tiago070.github.io/imersalab2/).
+
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://tiago070.github.io/imersalab/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![License](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE-CC-BY-4.0)
